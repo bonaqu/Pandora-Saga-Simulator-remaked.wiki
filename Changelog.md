@@ -1,5 +1,46 @@
 # Changelog
 
+## Modern 3.64 — точечная защита актуальных описаний Astir, 2026-10-10
+
+<!-- admin-notes:ru -->
+- Уточнено скрытие архивных примечаний о несуществующих бонусах полных Astir-комплектов. Проверка ограничена 16 соответствующими вещами и выполняется отдельно для каждого языка.
+- Новые корректные примечания, сохранённые через админку, больше не скрываются из-за устаревшего перевода на другом языке.
+- Примечания других комплектов, включая золотой нагрудник, снова доступны; их действующие игровые механики не затронуты.
+- Добавлены регрессионные проверки всех 16 Astir-записей на RU/EN/JP/TW, обновления переводов и других комплектов. Миграция D1 не требуется.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Scope obsolete full-outfit Astir note filtering to the 16 affected item IDs, independently for each locale.
+- Preserve new valid admin-authored translations even while an older language still contains historical set notes.
+- Restore visibility of genuine unrelated equipment-set notes (including the Golden Cuirass); calculations and D1 records remain unchanged.
+- Add comprehensive per-locale and revision-update regression coverage.
+<!-- /admin-notes:en -->
+
+## Modern 3.63 — актуальные астирские комплекты без бонусов за набор, 2026-10-10
+
+<!-- release-notes:user:ru -->
+- У астирского снаряжения больше не начисляются устаревшие бонусы за полный комплект: учитываются только собственные характеристики вещей и их бонусы заточки.
+- Из описаний астирских вещей убраны устаревшие упоминания бонусов полного набора на всех языках сайта.
+- Из всплывающих описаний всех предметов, оружия, бижутерии и душ удалена лишняя подпись про Legacy 2.00.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- Astir equipment no longer gains obsolete full-outfit set bonuses. Only each piece's own attributes and refinement effects apply.
+- Outdated full-set bonus notes are hidden from Astir item descriptions across site languages.
+- Removed the redundant Legacy 2.00 footer from all equipment, weapon, accessory and Soul detail previews.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- При сборке только Modern исключаются 16 старых условий полного набора Astir; архивный Legacy и исходный файл движка остаются побайтово неизменными. Другие комплекты и индивидуальные бонусы заточки сохраняются.
+- Устаревшие переводные примечания Astir скрываются при отображении, но исходные опубликованные данные D1 не удаляются и могут быть безопасно исправлены через админку.
+- Добавлены проверки разграничения Modern/Legacy, отсутствия бонусов полного набора и устаревших подписей. Тесты учитывают собственные характеристики каждой детали.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Modern packaging excludes the 16 outdated Astir outfit conditions while keeping the archived Legacy engine byte-identical and retaining unrelated set/refinement rules.
+- Hide stale localized Astir set notes at presentation time without deleting published D1 data. Add precise per-piece vs complete-outfit tests and tooltip regressions.
+<!-- /admin-notes:en -->
+
 ## Modern 3.62 — стабильные бонусы заточки между уровнями, 2026-10-10
 
 <!-- release-notes:user:ru -->
