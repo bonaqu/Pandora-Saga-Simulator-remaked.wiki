@@ -1,5 +1,75 @@
 # Changelog
 
+## Modern 3.70 — русские названия и подсказки умений за Честь, 2026-10-10
+
+<!-- release-notes:user:ru -->
+- Умения за Честь в разделе «Усиления» получили 13 согласованных русских названий и русские подсказки с описанием бонусов.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- All 13 Honor skills in Enhancements now have approved Russian names and Russian hover descriptions.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Защищённой миграцией опубликованы 26 текстов в едином хранилище переводов D1 без перезаписи существующих правок и черновиков. Умения за Честь доступны в категории «Умения» админки. Английские описания и игровые формулы не изменены.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Publish 26 scoped texts through conflict-guarded D1 localization; expose Honor terms in the Admin Skills category. Keep English, Legacy calculations and unrelated translations unchanged.
+<!-- /admin-notes:en -->
+
+## Modern 3.69 — корректный расчёт заточки базовых астирских вещей, 2026-10-10
+
+<!-- release-notes:user:ru -->
+- Исправлены бонусы заточки базовых и белых астирских курток, платьев и штанов: учитываются действующие значения и пороги усиления.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- Fixed enhancement bonuses and upgrade thresholds for original and white Astir coats, dresses and trousers.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Сверены 56 уникальных предметов Astir: все записи и базовые характеристики совпадают, дубли отсутствуют. Обновлены шесть отдельных расчётов заточки, которые ранее обслуживались устаревшими правилами.
+- Архив Legacy и сохранённые ревизии каталога не изменены. Правила собраны из единого реестра, зафиксированы тестами на отсутствие повторного применения.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Audit 56 unique Astir items with no duplicate catalog entries or basic-stat drift; correct six outdated native per-item refinement paths.
+- Keep Legacy, catalog revisions and base item IDs untouched; guard Modern replacements against double application.
+<!-- /admin-notes:en -->
+
+## Modern 3.68 — ускорение CI/CD и устранение повторной проверки при публикации, 2026-10-10
+
+<!-- admin-notes:ru -->
+- После успешной полной проверки точной версии PR, включая обязательный итоговый CI-контроль, GitHub Pages использует короткие проверки публикации вместо повторного последовательного прогона всей браузерной матрицы. Это действует и при изменениях скрипта сборки и CI/CD.
+- Если проверенное происхождение изменения не найдено (например, прямой push без PR), остаётся полный защитный прогон. Деплой не доверяет одной лишь успешной отметке workflow: проверяет обязательную завершающую задачу CI.
+- Для правок только CSS или изображений больше не выполняются тесты игровых расчётов, исходных данных и логики билдов; сохраняются проверка визуального интерфейса и Chromium/Firefox/WebKit.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Reuse verified exact-head pull request CI, including its required aggregate job, for Pages publication instead of rerunning the entire browser matrix after merge, even for build and CI/CD infrastructure edits.
+- Retain the full fail-closed production validation path for unverified/direct changes; a successful workflow banner alone is not enough.
+- Scope CSS/image-only PR validation to visual and Chromium/Firefox/WebKit checks, removing unrelated gameplay, data and build-code suites.
+<!-- /admin-notes:en -->
+
+## Modern 3.67 — безопасная очистка архивных примечаний Astir, 2026-10-10
+
+<!-- admin-notes:ru -->
+- В админке Modern появился предпросмотр адресной очистки архивных описаний бонусов за полный Astir-комплект по 16 точным ID и четырём языкам. Неизвестные тексты и неопубликованные черновики блокируют операцию.
+- Очистка создаёт неизменяемую D1-ревизию, не меняет расчёты и impactRevision; восстановление возвращает только конкретные примечания из предыдущего снимка, не откатывая остальные предметы.
+- Правила Astir, архивные тексты и границы исключаемых Legacy-блоков объединены в единый проверяемый реестр Modern; исходные файлы и архив Legacy не меняются.
+- Технический выпуск показывается в «Что нового» под актуальной версией с нейтральной формулировкой; подробности админки остаются только в техническом разделе.
+- Увеличен лимит времени полной проверки Pages: ранее успешные тесты упирались в 20-минутное ограничение перед публикацией.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Add admin preview and explicit confirmation for archived Astir outfit notes across 16 stable item IDs and four locales. Unknown text and unpublished drafts block publication.
+- Cleanup creates an immutable D1 revision without changing mechanics or impactRevision. Scoped restoration restores only matching archived notes without rolling back unrelated item edits.
+- Share one verified Modern Astir rules registry across the admin backend, generated site and build exclusions; retained Legacy remains unchanged.
+- Show admin-only releases in What's New under the current version with a neutral public summary; detailed changes remain in development notes.
+- Increase the Pages full-validation time budget to prevent the last successful browser checks from being cancelled before publication.
+<!-- /admin-notes:en -->
+
 ## Modern 3.66 — сохранение актуальных китайских примечаний Astir, 2026-10-10
 
 <!-- admin-notes:ru -->
