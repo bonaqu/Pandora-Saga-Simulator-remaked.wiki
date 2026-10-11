@@ -1,5 +1,45 @@
 # Changelog
 
+## Modern 4.06 — аудит адаптивных границ результатов, 2026-10-12
+
+<!-- admin-notes:ru -->
+- Расширены браузерные проверки всех 43 видимых результатов расчёта на 15 ширин от 320 до 1920 px и четыре языка RU/EN/JP/TW.
+- Включены переходы около 620/621, 860/861 и 1365/1366 px: однострочность без обрезки, неизменная геометрия между языками, отсутствие столкновения подписей с числами.
+- WebKit smoke-тест десяти переключений панелей получил раздельные лимиты времени для всего сценария и каждого клика, чтобы отличать медленное выполнение от заблокированного действия.
+- Это проверка интерфейса, а не независимая проверка игровых формул. Legacy, D1, характеристики предметов и сохранения не изменялись.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Expand browser regression checks for all 43 visible calculated outputs to 15 widths from 320 to 1920 px in RU/EN/JP/TW.
+- Cover 620/621, 860/861 and 1365/1366 px transitions: untruncated single-line labels, locale-identical geometry and no label/value collisions.
+- WebKit's ten-cycle popup smoke test now separates total scenario time from per-click timeout so slow CI runs remain distinguishable from stuck interactions.
+- This is an interface audit, not independent numerical gameplay validation. Legacy, D1, items and saved builds are unchanged.
+<!-- /admin-notes:en -->
+
+## Modern 4.05 — точная история обновлений для игроков, 2026-10-12
+
+<!-- release-notes:user:ru -->
+- В «Что нового» теперь показываются последние реальные изменения для игроков, даже если после них выходили только служебные обновления.
+- Номер установленной версии по-прежнему актуален, а технические записи остаются в полном журнале отдельно от пользовательских.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- What's New now displays the most recent actual player-facing changes, even after admin-only releases.
+- The installed version stays current; technical notes remain in the full history, separate from player updates.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Удалена подстановка фиктивных пользовательских сообщений при служебных релизах; генератор выбирает последнее настоящее событие release-notes:user.
+- В локализованных архивах технические релизы теперь содержат только техническую секцию. Добавлены Python и Playwright-регрессионные проверки обеих аудиторий.
+- Формулы, Legacy, D1 и черновики не изменялись.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Remove synthesized player notes for admin-only releases; choose the latest genuine release-notes:user entry.
+- Technical-only releases now have only technical sections in localized archives. Add Python and Playwright audience regression tests.
+- Gameplay formulas, Legacy, D1 and drafts unchanged.
+<!-- /admin-notes:en -->
+
 ## Modern 4.04 — компактные заголовки умений, 2026-10-12
 
 <!-- release-notes:user:ru -->
