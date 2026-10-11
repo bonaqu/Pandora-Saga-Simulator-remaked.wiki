@@ -1,5 +1,67 @@
 # Changelog
 
+## Modern 3.74 — D1 как источник опубликованных переводов, 2026-10-11
+
+<!-- release-notes:user:ru -->
+- Опубликованные переводы в D1 теперь отображаются без скрытой подмены слов и сокращений в браузере. Старые названия пяти сопротивлений обновляются через D1 с сохранением истории.
+- В админке можно сравнить один текст сразу на RU / EN / JP / TW и перейти к редактированию нужного языка.
+- Подпись последнего пользовательского обновления и сообщение о технических улучшениях добавлены в редактор переводов.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- Published D1 translations now display verbatim without hidden browser-side wording changes. Five legacy Russian resistance labels are safely migrated in D1 with version history.
+- The admin editor can compare each registered text across RU / EN / JP / TW and jump to the chosen locale.
+- Release-summary captions are now editable localization keys.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Убраны клиентские словари, переписывавшие опубликованные значения. Добавлены ленивое четырёхъязычное сравнение через read-only API, точечная миграция D1 с защитой пользовательских правок и черновиков, тесты приоритета и истории. Каталог, Legacy и расчёты сохранены.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Remove browser-side transformations of published translations; add lazy four-locale comparison endpoint, guarded D1 migration protecting custom edits and drafts, and regression tests for precedence, reset and history. Keep calculations, catalog ownership and Legacy unchanged.
+<!-- /admin-notes:en -->
+
+## Modern 3.73 — компактные подсказки и выравнивание усилений, 2026-10-11
+
+<!-- release-notes:user:ru -->
+- При наведении на уровень гильдийского навыка появляется небольшая подсказка рядом с ним вместо большого окна с постоянно открытым описанием.
+- Названия сопротивлений снова компактные («Сопр. огню», «Сопр. льду», «Сопр. молнии», «Сопр. тьме», «Сопр. чарам»); столбцы «Гильдия» и «Честь» выровнены, стрелки расположены по центру.
+- Из описаний пассивных навыков удалены вводные «Passive:» и «Пассивно:». Стандартные подсказки Modern оформлены в стиле сайта.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- Guild skill dropdowns now show compact hover/focus tooltips next to the selected option rather than a full-width preview panel.
+- Guild/Honor rows and dropdown chevrons are aligned, resistance names remain compact without wrapping, and passive descriptions no longer have redundant prefixes.
+- Standard Modern hover titles now use a site-styled tooltip rather than the browser default.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Изменён только Modern UI и согласованная базовая локализация гильдийских эффектов. D1-редактирование и его приоритет, исходные select, игровые расчёты, сохранения и Legacy сохранены. Добавлены проверки компактных подсказок, опубликованных длинных названий, клавиатуры и мобильной ширины.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Modern-only presentation and approved guild description baseline update; preserve D1 override precedence, original selects, calculations, saves and Legacy. Add checks for compact hover/focus help, old published full-length resistance names, keyboard and mobile layout.
+<!-- /admin-notes:en -->
+
+## Modern 3.72 — описания гильдийских усилений по уровням, 2026-10-11
+
+<!-- release-notes:user:ru -->
+- У всех 11 гильдийских навыков в «Усилениях» появились подробные описания каждого уровня на русском и английском. Наведи курсор на уровень в раскрытом списке или выбери его клавиатурой, чтобы прочитать эффект, не применяя его.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- All 11 guild enhancements now show level-specific Russian and English descriptions when browsing their dropdown options by mouse or keyboard, before applying the chosen level.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- 44 согласованных EN/RU описания включены в единый реестр переводов как редактируемые значения с приоритетом опубликованных D1-изменений. Сохранены исходные select, обработчики, расчёты, сохранённые билды и Legacy; проверена работа с клавиатуры и на мобильных экранах.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Register 44 approved EN/RU descriptions in the unified translation editor, respecting existing published D1 precedence. Keep source selects and handlers, calculations, saved builds and Legacy untouched, with keyboard/mobile regression tests.
+<!-- /admin-notes:en -->
+
 ## Modern 3.71 — вертикальное выравнивание названий усилений, 2026-10-10
 
 <!-- release-notes:user:ru -->
