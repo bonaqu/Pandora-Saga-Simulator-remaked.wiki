@@ -1,5 +1,45 @@
 # Changelog
 
+## Modern 4.21 — восстановлены расчёты эффектов зелий, 2026-10-12
+
+<!-- release-notes:user:ru -->
+- **Исправлена вкладка «Эффекты зелий»:** вместо прочерков теперь отображается рассчитанное восстановление ОЗ для всех 14 предметов, включая обычные и процентные зелья.
+- Расчёты видны сразу при открытии вкладки, даже если отдельная кнопка «Учитывать эфф. зелий» выключена. Просмотр не включает эффекты самовольно и не меняет билд.
+- Результаты обновляются после изменения персонажа, экипировки и душ. Переключение между «Эффектами умений» и «Эффектами зелий» теперь доступно также нажатием и с клавиатуры.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- **Fixed the Potion Effects tab:** all 14 items now show calculated HP recovery instead of unavailable dashes, including flat and maximum-HP percentage potions.
+- The preview appears even when the separate "Use potion effects" switch is off. Inspecting potion values never enables that switch or modifies your build.
+- Values update when character stats, gear or Souls change. Potion and Skill Effects tabs also support clicking and keyboard navigation.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- В Modern-only `modern/calculator-controls.js` добавлен вывод 14 фиксированных и процентных значений с сохранением точного исторического порядка floor/ceil и без изменения `Flag[6]`, числовых формул или музейного Legacy 2.00.
+- Проверяется добавка +8 POT от «Души зелий» (`103018`) для конфигураций 1/2/3/4 душ, источник сервера и 101 очко ближнего боя паладина. Демонстрационные числа не выдаются за полностью подтверждённую клиентскую механику.
+- Сверка с независимым серверным снимком подтвердила исходное исцеление **145** ОЗ у `50061` («Таинственное зелье»); историческая подсказка **175** признана устаревшей, существующие D1-переводы не перезаписываются автоматически. Добавлены браузерные регрессии четырёх языков, кнопки эффектов и целостности билда.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Add Modern-only display calculation of all 14 flat/percentage potion amounts using the preserved floor/ceil order, without changing Flag[6], gameplay formulas or archived Legacy 2.00.
+- Regress against source Potion Soul `103018` (+8 POT) for 1/2/3/4-Soul combinations and Paladin melee-branch mastery 101. Illustrative values are not independent live-client parity claims.
+- Independent server snapshot confirms **145** base HP for `50061` Mysterious Potion despite obsolete **175** historical tooltip; never overwrite owner-published D1 translations. Include browser checks of four locales, toggle and build integrity.
+<!-- /admin-notes:en -->
+
+## Modern 4.20 — независимый аудит дальности оружия, 2026-10-12
+
+<!-- admin-notes:ru -->
+- Добавлен читающий анализатор `scripts/audit_pandora_os_live_weapon_ranges.mjs`, проверяющий **164 стабильных модели оружия**, включая 23 современных UUID-записи, по текущему публичному справочнику оружия Pandora Saga OS либо явно переданному локальному JSON.
+- По независимым датированным снимкам 7 и 11 октября 2026 года 164 исходные дистанции/типы совпали. Новые тесты определяют изменения диапазонов, типов и слотов, исчезновение идентичностей, неизвестные дистанции и недоверенные источники. В журнале ограничено число примеров, SHA-256 идентифицирует сравнённые данные, `--strict` сигнализирует расхождения.
+- При неудаче живого запроса сохранённый снимок не подменяет его. Измеряется **только базовая дальность**, без Riding, EquipOpt[40/41], навыков и пассивок; полное совпадение с игровой механикой не заявляется. Legacy, формулы Modern, D1, авторизация и сохранённые билды не изменены.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Add a read-only `scripts/audit_pandora_os_live_weapon_ranges.mjs` audit of **164 stable weapon identities** (including 23 Modern UUID rows), comparing current public Pandora Saga OS item JSON or an explicitly supplied local source with the dated baseline.
+- Two separately dated October 7 and October 11, 2026 source snapshots agree on all 164 base ranges, kinds and slots. Offline tests independently flag range, kind and slot drift, removed IDs, missing numbers and untrusted inputs; deterministic SHA-256, bounded examples and strict exit status support verification.
+- Live HTTP failures never silently substitute the historical fixture. This does **not** calculate effective attack range with Riding, EquipOpt[40/41], skills or passives, or claim game-client parity. No changes to Legacy, Modern formulas, D1, auth or saved builds.
+<!-- /admin-notes:en -->
+
 ## Modern 4.19 — восстановление четырёхъязычного редактора числовых эффектов, 2026-10-12
 
 <!-- admin-notes:ru -->
