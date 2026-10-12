@@ -1,5 +1,45 @@
 # Changelog
 
+## Modern 4.19 — восстановление четырёхъязычного редактора числовых эффектов, 2026-10-12
+
+<!-- admin-notes:ru -->
+- После успешного выпуска Modern 4.18 безопасно перенесены проверки и код неслитого черновика PR #204 без отката параллельной Modern 4.17: **60 новых D1-first строк EN/RU/JP/TW**, включая 33 идентификатора числовых эффектов, единицы измерения, коэффициенты LP/MP классов, доступные подписи полей и значения текстового предпросмотра.
+- При переключении языка меняются только надписи. Выбранные ID, значения эффекта, единица flat/percent, текст неопубликованного черновика и ревизия каталога не изменяются. Неизвестные эффекты остаются необъяснёнными, а D1 переводы имеют приоритет.
+- Дополнены автоматические и браузерные тесты неизменности исходных данных и четырёх локалей. Формулы Modern, Legacy 2.00, серверная авторизация, сохранённые билды и опубликованные D1-записи не затронуты.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Safely recover the previously reviewed but unmerged PR #204 on top of deployed Modern 4.18, without reverting the parallel 4.17 JP/TW D1 audit. Add **60 D1-first EN/RU/JP/TW UI labels** for 33 numeric effect IDs, units, class LP/MP coefficient fields, accessible controls and dynamic review previews.
+- Switching locale changes display-only labels and never selected stat IDs, numeric inputs, flat/percentage units, unpublished drafts or catalog revision. Unknown effects retain their original code; published D1 translations win.
+- Add four-locale fallback tests and browser regressions. No numerical formulas, frozen Legacy 2.00, server auth, stored builds or published D1 entries change.
+<!-- /admin-notes:en -->
+
+## Modern 4.18 — надёжные подсказки гильдии и проверка HP/MP, 2026-10-12
+
+<!-- release-notes:user:ru -->
+- При управлении умениями гильдии с клавиатуры подсказка теперь соответствует выбранному уровню, а не предыдущему пункту. Стрелки вверх/вниз и подтверждение выбора работают согласованно.
+- Опубликованные через админку описания умений гильдии сохраняют приоритет над исходными текстами.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- Guild-skill keyboard navigation now keeps each tooltip synchronized with the selected level, instead of showing a previous option's text.
+- Guild descriptions published through the administration console retain priority over built-in wording.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Добавлен полностью читающий анализатор `scripts/audit_pandora_os_live_vitals.mjs`, который сопоставляет шесть HP/MP-коэффициентов всех 28 классов с датированным снимком 11.10.2026 и воспроизводит **672** класса/уровня/STA/SPR-вектора, выявляя отличия и величину расхождений.
+- Источником служит свежий запрос к публичному `classes.json` или явно указанный локальный JSON; при недоступности живого источника подмена старым снимком запрещена. Нормализованные коэффициенты снабжаются SHA-256; формат JSON и строгий ненулевой код при изменениях поддерживают дальнейшую проверку.
+- Добавлены офлайн-регрессии правильных/изменённых векторов, повреждённых данных, границ диагностических примеров и источников, а также обязательный CI-шаг. Прогон не меняет механики и не доказывает полного игрового паритета с экипировкой/усилениями. Legacy 2.00, D1 и сохранённые билды не затронуты.
+- Исправлен обновляемый по клавишам предпросмотр уровней гильдейских умений: подсказка принудительно пересчитывается для нового выделенного уровня, читая действующий D1-first перевод; проверки охватывают фокус, переход вниз/вверх и подтверждение.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Add `scripts/audit_pandora_os_live_vitals.mjs`, a read-only comparison of all six HP/MP coefficients for 28 class identities against the dated 2026-10-11 fixture, replaying **672** independent class/level/STA/SPR vectors and reporting exact changes.
+- Read the current public `classes.json` or an explicitly supplied local copy, never silently falling back to stale data on HTTP failure. Emit normalized SHA-256 hashes and bounded JSON examples, with strict non-zero exit on drift.
+- Add deterministic offline tests for drift, invalid data and source integrity plus a required CI step. It does not modify game mechanics or prove equipped character/game-client parity; frozen Legacy 2.00, D1 and saved builds remain unchanged.
+- Fix guild skill keyboard tooltips to explicitly refresh from the focused level after arrow navigation, honoring current D1-first text; Playwright asserts focused rows, bidirectional arrows and selection.
+<!-- /admin-notes:en -->
+
 ## Modern 4.17 — сводка общих пробелов JP/TW из D1, 2026-10-12
 
 <!-- admin-notes:ru -->
