@@ -1,5 +1,51 @@
 # Changelog
 
+## Modern 4.37 — надёжность сохранённых билдов и сравнения, 2026-11-03
+
+<!-- release-notes:user:ru -->
+- **Проверка билдов и сравнения:** расширены автоматические проверки сохранения, повторной загрузки, смены языков, обратного порядка A/B и корректного расчёта разницы характеристик.
+- **Сравнение обновляется само:** переименование, копирование и удаление сохранённого билда сразу отражаются в открытом сравнении. При сбоях хранения или повреждённых сохранениях отображается понятное предупреждение вместо ошибочного сообщения «недостаточно билдов».
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- **Builds and comparison verified:** expanded coverage for save/load, reload, localization, reversing A/B, and accurate stat deltas.
+- **Live comparison updates:** renaming, duplicating and deleting a build updates an already-open comparison. Unavailable storage or damaged saved data now show clear warnings instead of misleading empty states.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Хранилище не допускает неоднозначных дубликатов ID, сохраняет доступные корректные записи без незапрошенной перезаписи повреждённого JSON и уведомляет интерфейс только об успешных изменениях.
+- Сравнение слушает изменения в собственной вкладке и `storage` из других вкладок; при недоступности localStorage отличает ошибку чтения от отсутствия двух билдов. Защита от запоздалых асинхронных ответов и проверка неизменности активного персонажа покрыты браузерными тестами.
+- Новые регрессии проверяют смену мест A/B, реальные числовые дельты, переключение RU/EN, перезагрузку, повреждённые и повторяющиеся ID, отказ в доступе к хранилищу, переполнение квоты, недопустимый билд и параллельные запросы.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Reject ambiguous duplicate IDs in a damaged local collection while retaining valid siblings and never silently rewriting the source. Notify open comparisons only after successful writes.
+- Synchronize compare selectors within the same tab and across tabs; distinguish browser storage errors from fewer than two saved builds. Preserve request-generation guards against stale async results.
+- Regression browser cases cover A/B delta reversals, unchanged calculator state, RU/EN changes, reload, damaged IDs, SecurityError, quota failure, invalid payload and overlapping evaluations.
+<!-- /admin-notes:en -->
+
+## Modern 4.36 — форматирование RU/EN описаний предметов, 2026-11-03
+
+<!-- release-notes:user:ru -->
+- **Описание предмета как в игре:** сначала обычный текст, затем пустая строка и с новой строки каждый отдельный бонус. Слипшиеся «ОЗ +22Снижение расхода ОМ +7%» и аналогичные RU/EN сочетания больше не появляются в карточках экипировки.
+- **Единый формат для сайта и админки:** русские и английские исходные описания всех предметов хранятся с переносами в облачной базе; при ручном сохранении новых или старых предметов редактор использует те же правила. Числа, эффекты, имена и Legacy не изменяются.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- **In-game description layout:** item flavor text is followed by a blank line, then one distinct effect per line. Concatenations such as “HP +22MP Cost Reduction +7%” are separated in RU and EN item previews.
+- **Admin and website consistency:** source-backed item descriptions have readable paragraphs in both locales; the editor applies the same formatting on save, without changing stats, names, or Legacy gameplay.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Единый безопасный RU/EN форматтер используется в Worker, в источниках D1 и генерируется без дублирования регулярных выражений для браузера. Идемпотентный импорт обновляет `catalog_equipment_sources`, не трогая редакции, черновики и расчётные поля.
+- Опубликованные карточки и ответы редактора форматируются без переписывания сохранённого `catalog_head` и исторических ревизий; новые правки записываются нормализованными. Проверки на 72 проверенных расовых предметах, всём сохранённом игровом корпусе и всех 1130 исходных записях D1 защищают значения эффектов и повторное форматирование.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Share one conservative RU/EN formatter across Worker model, D1 equipment-source imports, the admin editor and generated browser code. Source inventory re-import is idempotent; Legacy, calculations, and historical catalog revisions remain unchanged.
+- Normalize current published item responses and editor fields without rewriting archived `catalog_head`; subsequent saved drafts contain formatted text. Test 72 verified racial/Dawn pieces, the full retained OS description corpus, and all 1130 D1 source records for numeric/text preservation and idempotence.
+<!-- /admin-notes:en -->
+
 ## Modern 4.35 — двуязычные описания расового снаряжения, 2026-11-03
 
 <!-- release-notes:user:ru -->
