@@ -1,5 +1,47 @@
 # Changelog
 
+## Modern 4.34 — единые предметы и хранение экипировки в Cloudflare, 2026-11-03
+
+<!-- release-notes:user:ru -->
+- **Убраны дубли предметов:** 41 ранее продублированный предмет обычных расовых комплектов и Зари теперь показываются в экипировке и поиске по одной карточке. В частности, «Рассветные перчатки для эльфа (м)» больше не повторяются под старым и новым названием.
+- **Редактирование снаряжения:** исходные карточки всех предметов доступны в защищённой админке; ранее опубликованные правки сохраняются.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- **No duplicate equipment choices:** 41 verified ordinary racial and Dawn items previously shown both as an archived or provisional entry and a current entry now appear once, including male Elf Dawn Gloves.
+- **Editable equipment catalog:** all equipment source records remain editable in the protected administrator catalog. Existing publications and saved builds are preserved.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Дедупликация исключительно по 41 подтверждённому серверному ID обычных расовых комплектов и Зари, не по совпадению статов или похожему имени. Видимый канон — опубликованный UUID из D1; старый Legacy или промежуточный Modern ID продолжает существовать для исторических билдов и помечен как алиас в таблице источников (всего 41 связь). Если в будущем старую запись отдельно опубликуют или каноническую отключат, автоматическое скрытие не применяется.
+- Миграция D1 0017 и идемпотентная процедура импорта всех исходных предметов перед Worker deployment; отдельная строка на предмет, проверка неизменности источника, SHA‑256 и признак канонического алиаса. Опубликованные редакции `catalog_head`/черновики не перезаписываются. Защищённая карточка админки читает D1-источник с проверкой целостности; открытая выдача не требует тысяч D1 запросов. Финальный deploy проверяет полноту через endpoint количества.
+- Исключение для рассветной вуали мирины: опубликованный UUID содержит укороченный технический код относительно Legacy, поэтому изменения формул не производились при визуальном устранении дубля. Требует отдельной верификации механики без домыслов.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Deduplicate by exactly 41 verified current-game racial/Dawn IDs, never by equal stats or approximate names. The published D1 UUID is the visible canonical item; the historical Legacy or provisional Modern ID is preserved for old builds and stored as one of 41 source aliases. Explicit editing of the original or disabling the published item prevents automatic concealment.
+- Add D1 migration 0017 and idempotent predeploy source import with per-item JSON, SHA‑256 and canonical alias links. Do not modify catalog_head publications, D1 drafts or user accounts. An admin detail card reads its verified D1 source; the paginated catalog does not perform N+1 D1 lookups. Production deploy checks inventory completeness.
+- One existing discrepancy remains: the published Myrine Dawn Veil code omits two Legacy code tokens; this release does not silently change equipment formulas. Review separately against actual game data.
+<!-- /admin-notes:en -->
+
+## Modern 4.33 — расовые комплекты и названия из игры, 2026-11-03
+
+<!-- release-notes:user:ru -->
+- **Расовые комплекты и вещи Зари:** восстановлены русские названия 32 обычных расовых вещей и всех 40 предметов Зари по игровым данным. Теперь мужские и женские варианты человека и эльфа отображаются как отдельные вещи, с короткой буквой пола только в названии.
+<!-- /release-notes:user:ru -->
+
+<!-- release-notes:user:en -->
+- **Racial outfits and Dawn gear:** verified Russian names for 32 ordinary racial outfit items and all 40 Dawn items are available. Separate male and female human/elf variants appear as distinct items, with a short gender suffix in the item name only.
+<!-- /release-notes:user:en -->
+
+<!-- admin-notes:ru -->
+- Подтверждённый реестр 72 конкретных ID из Pandora Saga OS (32 обычных + 40 Зари) подключён к публичным RU/EN fallback и серверному редактору. Пять отдельно выделенных женских обычных вариантов имеют собственные редактируемые ID, известные расчётные шаблоны, расовые и половые флаги. Пользовательские правки опубликованного D1 имеют приоритет. Архивные JP/TW переводы игрового каталога не переводятся заново и не меняются; новые вещи получают английский fallback. Задокументировано различие базовой технической дальности оружия и эффектов-модификаторов. Legacy 2.00 и формулы сохранены.
+<!-- /admin-notes:ru -->
+
+<!-- admin-notes:en -->
+- Add an OS-verified 72-ID registry (32 ordinary racial pieces and 40 Dawn variants) to public RU/EN fallbacks and the source-backed admin editor. Five newly separated female ordinary outfits get stable editable IDs, verified matching source calculations and compatibility flags; D1 owner publications remain authoritative. Preserve archived JP/TW game names unchanged; use English fallback for new game items, without fabricated translations. Base weapon range from official technical data remains authoritative; effective range modifiers are separate. Legacy 2.00 and formulas are unchanged.
+<!-- /admin-notes:en -->
+
 ## Modern 4.32 — редактирование предметов Зари, 2026-11-03
 
 <!-- release-notes:user:ru -->
